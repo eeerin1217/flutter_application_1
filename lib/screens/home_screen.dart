@@ -1,6 +1,8 @@
+
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/constants.dart';
 import 'package:flutter_application_1/screens/newsfeed_screen.dart';
+import 'package:flutter_application_1/screens/notification_screen.dart';
 import 'package:flutter_application_1/widgets/custom_text.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -23,18 +25,18 @@ class _HomeScreenState extends State<HomeScreen> {
         shadowColor: fbTextColorWhite,
         elevation: 2,
         title: CustomText(
-          text: 'Facebook',
+          text: 'GattouzApp',
           fontSize: ScreenUtil().setSp(25),
           color: fbPrimary,
           fontFamily: 'Klavika',
           fontWeight: FontWeight.w700,
         ),
       ),
-
       body: PageView(
         controller: _pageController,
         children: const <Widget>[
           NewsfeedScreen(),
+          NotificationScreen(),
         ],
         onPageChanged: (page) {
           setState(() {
@@ -42,12 +44,10 @@ class _HomeScreenState extends State<HomeScreen> {
           });
         },
       ),
-
       bottomNavigationBar: BottomNavigationBar(
         showUnselectedLabels: false,
         showSelectedLabels: false,
         onTap: _onTappedBar,
-
         items: const [
           BottomNavigationBarItem(
             icon: Icon(Icons.home),
@@ -57,8 +57,15 @@ class _HomeScreenState extends State<HomeScreen> {
             icon: Icon(Icons.notifications),
             label: 'Notifications',
           ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.people),
+            label: 'Friends',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.person),
+            label: 'Profile',
+          ),
         ],
-
         selectedItemColor: fbPrimary,
         currentIndex: _selectedIndex,
       ),
