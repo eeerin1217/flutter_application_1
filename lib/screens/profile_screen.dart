@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/widgets/newsfeed_card.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ProfileScreen extends StatefulWidget {
@@ -27,7 +28,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     decoration: const BoxDecoration(
                       image: DecorationImage(
                         image: NetworkImage(
-                          'https://picsum.photos/seed/profile_cover/800/400',
+                          'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQIGOoJo71ZEXQsJCfO0kiAQxEwm9tLRqBBqpJteXz1Fy1pejzG2_7oouW4&s=10',
                         ),
                         fit: BoxFit.cover,
                       ),
@@ -43,7 +44,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         const CircleAvatar(
                           radius: 50,
                           backgroundImage: NetworkImage(
-                            'https://i.redd.it/vxjoya9vcd841.jpg',
+                            'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRqBj-D_m2JqtXzLHzA_sqheJYLVHfiDWPFDflNi2GcyoAiJfNhmNx46z0&s=10',
                           ),
                         ),
                         Positioned(
@@ -75,7 +76,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const Text(
-                      'Victor Von Doom',
+                      'Axl Palisoc',
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
                         fontSize: 18,
@@ -87,7 +88,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     Row(
                       children: const [
                         Text(
-                          '3K',
+                          '200K',
                           style: TextStyle(
                             fontWeight: FontWeight.bold,
                           ),
@@ -102,7 +103,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         ),
                         SizedBox(width: 5),
                         Text(
-                          '500',
+                          '56',
                           style: TextStyle(
                             fontWeight: FontWeight.bold,
                           ),
@@ -159,44 +160,49 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   Widget _posts() {
-    return Column(
+  return SingleChildScrollView(
+    child: Column(
       children: const [
-        ListTile(
-          title: Text('Victor Von Doom'),
-          subtitle: Text(
-            'Exploring the mysteries of the multiverse.',
-          ),
+        NewsfeedCard(
+          userName: 'Axl Palisoc',
+          postContent: 'Exploring the mysteries of the multiverse.',
+          date: '2 hrs',
+          numOfLikes: 120,
+          hasImage: true,
         ),
-        ListTile(
-          title: Text('Victor Von Doom'),
-          subtitle: Text(
-            'Unveiling the secrets of time travel.',
-          ),
+        NewsfeedCard(
+          userName: 'Axl Palisoc',
+          postContent: 'Learning Flutter and building amazing apps.',
+          date: '5 hrs',
+          numOfLikes: 85,
+          hasImage: false,
         ),
-        ListTile(
-          title: Text('Victor Von Doom'),
-          subtitle: Text(
-            'Mastering the art of interdimensional travel.',
-          ),
+        NewsfeedCard(
+          userName: 'Axl Palisoc',
+          postContent: 'Working on my Profile Screen enhancement.',
+          date: '1 day',
+          numOfLikes: 200,
+          hasImage: true,
         ),
       ],
-    );
-  }
+    ),
+  );
+}
 
   Widget _about() {
     return Column(
       children: const [
         ListTile(
-          title: Text('Works'),
-          subtitle: Text('King of Latveria'),
+          title: Text('School'),
+          subtitle: Text('National University, Manila'),
         ),
         ListTile(
-          title: Text('Education'),
-          subtitle: Text('Doctorate in Science'),
+          title: Text('Interest'),
+          subtitle: Text('Anime, Online Games, Programming'),
         ),
         ListTile(
           title: Text('Hobbies'),
-          subtitle: Text('Inventing and Experimenting'),
+          subtitle: Text('Playing Online Games, Watching Anime, Listening to Music'),
         ),
       ],
     );
@@ -211,19 +217,19 @@ class _ProfileScreenState extends State<ProfileScreen> {
       crossAxisCount: 2,
       children: [
         Image.network(
-          'https://picsum.photos/seed/photo1/200/300',
+          'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRntLI_SicSIltxBgYfYWUD_JMJHcatVWriT7MdEcM0b_hsVLVi5hN3xtgr&s=10',
           fit: BoxFit.cover,
         ),
         Image.network(
-          'https://picsum.photos/seed/photo2/200/300',
+          'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJiT0iOvT_FQ-CfTlvoWt2wE1qJtloPejzCH3FJO9xr_gBCGMjYQYR61g&s=10',
           fit: BoxFit.cover,
         ),
         Image.network(
-          'https://picsum.photos/seed/photo3/200/300',
+          'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSABt2jdrjzsyfItO5iWxoxGAXnBjO3-BYd6Uezmq0xnN3IEM33dnb_syCv&s=10',
           fit: BoxFit.cover,
         ),
         Image.network(
-          'https://picsum.photos/seed/photo4/200/300',
+          'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQwg8ROxUlrpdVjO0fgrewsSBwpke_Np5uCSu-TeHqOM_3QSkiRNmj-ZKE&s=10',
           fit: BoxFit.cover,
         ),
       ],
